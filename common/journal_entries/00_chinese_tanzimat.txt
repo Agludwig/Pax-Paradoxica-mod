@@ -1,0 +1,324 @@
+﻿
+qing_strengthening = {
+    icon = "gfx/interface/icons/event_icons/qing_breakup.dds"
+    
+    group = je_group_qing
+
+    immediate = {
+        ig_rural_folk = {
+            set_ideology = ideology:ideology_strengthener_leader
+        }
+        c:CHI = {
+            create_political_movement = { type = movement_self_strengthening }
+        } 
+    }
+
+	is_shown_when_inactive = {
+		exists = c:CHI
+		c:CHI ?= THIS
+	}
+	possible = {
+		root = {
+			OR = {
+				has_modifier = opium_wars_lost
+				custom_tooltip = {
+                    text = qing_fragile_4
+                    var:china_warlord_explosion <= 4
+                }
+			}
+		}
+	}    
+    scripted_button = JKFP_sb_sedo_gov_appointments
+    scripted_button = JKFP_sb_sedo_enforce_tax
+    scripted_button = JKFP_sb_sedo_anti_corruption
+    scripted_button = JKFP_sb_sedo_discipline_clans
+    
+    immediate = {
+        scope:journal_entry = {
+            add_modifier = {
+                name = qing_mining
+            }
+            add_modifier = {
+                name = qing_technology
+            }
+            add_modifier = {
+                name = qing_agriculture
+            }
+            add_modifier = {
+                name = hyungaik_obligation
+            }
+        }
+        
+        set_variable = {
+            name  = qing_centralization_progress
+            value = 0
+        }
+        set_variable = {
+            name  = qing_economy_rebranding_progress
+            value = 0
+        }
+        set_variable = { 
+            name  = qing_politics_remodeling_progress
+            value = 0
+        }
+        set_variable = { 
+            name  = modernization_thing_progress
+            value = 0
+        }
+        
+        # Temporarily block vanilla famine JE (it's a nuisance)
+        set_variable = {
+            name  = completed_major_famine_var
+            years = 20
+        }
+    }
+    
+    complete = {
+        scope:journal_entry = {
+            is_goal_complete = yes
+        }
+        NOT = {
+            has_law = law_type:law_traditionalism
+        }
+    }
+    
+    on_complete = {
+        if = {
+            limit = {
+                has_variable = completed_major_famine_var
+                game_date    < 1856.1.1
+            }
+            remove_variable = completed_major_famine_var
+        }
+        add_modifier = {
+            name = qing_ongoing_modernization
+            is_decaying = yes
+            years = 15
+        }
+        set_variable = je_chinese_tanzimat_complete
+    }
+    
+    on_weekly_pulse = {
+        effect = {
+            set_variable = {
+                name = qing_centralization_progress
+                value = {
+                    add = var:qing_centralization_progress
+                    
+                    if = {
+                        limit = { has_variable = qing_centralization_taken }
+                        add = 0.006 # 15%
+                    }
+                    max = 1
+                }
+            }
+            set_variable = {
+                name = qing_economy_rebranding_progress
+                value = {
+                    add = var:qing_economy_rebranding_progress
+                    
+                    if = {
+                        limit = { has_variable = qing_economy_rebranding_taken }
+                        add = 0.006 # 15%
+                    }
+                    
+                    max = 1
+                }
+            }
+            set_variable = {
+                name = qing_politics_remodeling_progress
+                value = {
+                    add = var:qing_politics_remodeling_progress
+                    
+                    if = {
+                        limit = { has_variable = qing_politics_remodeling_taken }
+                        add = 0.006 # 15%
+                    }
+                    
+                    max = 1
+                }
+            }
+            set_variable = {
+                name = modernization_thing_progress
+                value = {
+                    add = var:qing_centralization_progress
+                    add = var:qing_economy_rebranding_progress
+                    add = var:qing_politics_remodeling_progress
+                    divide = 3
+                    max    = 1
+                }
+            }
+            
+            scope:journal_entry = {
+                remove_modifier = qing_mining
+                remove_modifier = qing_technology
+                remove_modifier = qing_agriculture
+                remove_modifier = hyungaik_obligation
+                if = {
+                    limit = {
+                        ROOT.var:qing_centralization_progress < 1
+                    }
+                    add_modifier = {
+                        name = qing_mining
+                        multiplier   = {
+                            add      = 1
+                            subtract = ROOT.var:qing_centralization_progress
+                        }
+                    }
+                }
+                if = {
+                    limit = {
+                        ROOT.var:qing_economy_rebranding_progress < 1
+                    }
+                    add_modifier = {
+                        name = qing_technology
+                        multiplier   = {
+                            add      = 1
+                            subtract = ROOT.var:qing_economy_rebranding_progress
+                        }
+                    }
+                }
+                if = {
+                    limit = {
+                        ROOT.var:qing_politics_remodeling_progress < 1
+                    }
+                    add_modifier = {
+                        name = qing_agriculture
+                        multiplier   = {
+                            add      = 1
+                            subtract = ROOT.var:qing_politics_remodeling_progress
+                        }
+                    }
+                }
+                if = {
+                    limit = {
+                        ROOT.var:modernization_thing_progress < 1
+                    }
+                    add_modifier = {
+                        name = hyungaik_obligation
+                        multiplier   = {
+                            add      = 1
+                            subtract = ROOT.var:modernization_thing_progress
+                        }
+                    }
+                }
+            }
+        }
+    }
+    
+    current_value = {
+        value = {
+            add = var:qing_centralization_progress
+            add = var:qing_economy_rebranding_progress
+            add = var:qing_politics_remodeling_progress
+            add = var:modernization_thing_progress
+        }
+    }
+    
+    goal_add_value = {
+        value = 4
+    }
+    
+    weight = 10000
+    progressbar = yes
+    transferable = no
+    can_deactivate = no
+    can_revolution_inherit = yes
+    should_be_pinned_by_default = yes
+}
+je_chinese_army = {
+	icon = "gfx/interface/icons/map_mode_icons/military.dds"
+
+	group = je_group_qing
+
+	is_shown_when_inactive = {
+		exists = c:CHI
+		c:CHI ?= THIS
+	}
+
+	modifiers_while_active = {
+		name = qing_army
+	}
+
+	possible = {
+		root = {
+			OR = {
+				has_modifier = opium_wars_lost
+				custom_tooltip = {
+                    text = qing_fragile_4
+                    var:china_warlord_explosion <= 4
+                }
+			}
+		}
+	}  
+
+	complete = {
+        building_munition_plant = {
+            value >= 3
+        }
+		has_technology_researched = rifling
+		NOR = {
+			any_scope_building = {
+				is_building_type = building_barrack
+				has_active_production_method = pm_no_organization
+			}
+			any_military_formation = {
+				filter = {
+					is_army = yes
+				}
+				any_combat_unit = {
+					has_unit_type = unit_type:combat_unit_type_irregular_infantry
+				}
+				percent >= 0.2
+			}
+		}
+	}
+	should_be_pinned_by_default = yes
+}
+je_chinese_politics = {
+	icon = "gfx/interface/icons/map_mode_icons/political.dds"
+
+	group = je_group_qing
+
+	is_shown_when_inactive = {
+		exists = c:CHI
+		c:CHI ?= THIS
+	}
+
+	modifiers_while_active = {
+		name = qing_politics
+	}
+
+	possible = {
+		root = {
+			OR = {
+				has_modifier = opium_wars_lost
+				custom_tooltip = {
+                    text = qing_fragile_4
+                    var:china_warlord_explosion <= 4
+                }
+			}
+		}
+	}
+
+	complete = {
+        OR = {
+            AND = {
+                ig:ig_intelligentsia = { is_in_government = yes }
+                legitimacy >= 90
+            }
+            AND = {
+                ig:ig_intelligentsia = { is_in_government = yes is_powerful = yes } 
+            }
+        }
+        taking_loans = no
+    	goal_add_value = {
+            value = root.army_size
+            multiply = 0.3
+            min = 2
+            max = 20
+            round = yes
+	    }
+	}
+	should_be_pinned_by_default = yes
+}

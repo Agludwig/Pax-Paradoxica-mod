@@ -1,0 +1,8 @@
+incredibly_harsh_winters = {
+	icon = "gfx/interface/icons/state_trait_icons/cold_climate.dds"
+	modifier = {
+		building_group_bg_agriculture_throughput_add = -0.1
+		state_construction_mult = -0.05
+		state_infrastructure_mult = -0.2
+	}
+}

@@ -1,0 +1,91 @@
+qing_mining = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_negative.dds
+    building_group_bg_mining_throughput_add = -0.33
+    state_capitalists_investment_pool_efficiency_mult = -0.2
+    state_aristocrats_investment_pool_efficiency_mult = -0.35
+}
+qing_technology = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_negative.dds
+    country_tech_spread_mult = -0.2
+    country_weekly_innovation_add = -5
+    country_weekly_innovation_max_add = -5
+    state_trade_advantage_mult = -0.5
+}
+qing_agriculture = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_negative.dds
+    country_government_dividends_efficiency_add = -0.3
+    building_group_bg_agriculture_throughput_add = -0.1
+    building_group_bg_plantations_throughput_add  = -0.25
+    state_market_access_price_impact = -0.1 
+}
+qing_ongoing_modernization = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+    country_tech_spread_mult = 0.3
+    state_construction_mult = 0.2
+    interest_group_ig_intelligentsia_pol_str_mult = 0.5
+}
+qing_modernization = {
+    country_tech_spread_mult = 1
+    country_tech_research_speed_mult = 0.15
+    country_bureaucracy_mult = 0.10
+	state_tax_capacity_mult = 0.05
+	state_construction_mult = 0.15
+}
+russian_bureaucracy = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_negative.dds
+    country_bureaucracy_investment_cost_factor_mult = 0.25
+}
+chinese_economic_stagnation = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	building_coal_mine_throughput_add = -0.75
+	building_iron_mine_throughput_add = -0.5
+	building_lead_mine_throughput_add = -0.5
+	building_sulfur_mine_throughput_add = -0.5
+	state_market_access_price_impact = -0.15
+	state_capitalists_investment_pool_efficiency_mult = -0.75
+	state_shopkeepers_investment_pool_efficiency_mult = -0.75
+	country_government_dividends_efficiency_add = -0.10
+}
+hyungaik_obligation = {
+   icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+   state_tax_capacity_mult = -0.2
+   country_bureaucracy_mult = -0.1
+   state_loyalists_from_political_movements_mult = 0.15
+   state_market_access_price_impact = -0.05
+   state_dependent_wage_mult = -0.15 
+   country_disallow_law_public_schools_bool = yes
+
+}
+qing_reform_expenses = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+    country_expenses_add = 30000
+}
+qing_army = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+    unit_morale_loss_mult = 0.2
+    unit_offense_mult = -0.25
+    unit_defense_mult = -0.25
+    country_influence_mult = -0.35
+}
+qing_politics = { #corruption
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+    country_authority_mult = -0.25
+    interest_group_ig_intelligentsia_approval_add = -10
+    state_mortality_turmoil_mult = 0.05
+    state_radicals_and_loyalists_from_sol_change_mult = 0.4
+    tax_waste = -0.1
+    state_construction_mult = -0.05
+}
+heavenly_war = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+    character_advancement_speed_mult = -0.85
+    state_tax_capacity_mult = 0.15 #purely to make bankruptcy avoidable
+    battle_casualties_mult = 4.5
+}
+
+modifier_training_france = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	character_advancement_speed_mult = -0.85
+	building_training_rate_add = 1000
+    country_tax_income_add = 20000
+}

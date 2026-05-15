@@ -1,0 +1,25 @@
+l_english:
+state_building_university_max_level_add:0 "Max University Building Level "
+state_building_university_max_level_add_desc:0 "The max level of Universities in a state"
+russian_bureaucracy:0 "Russian Bureaucracy System"
+
+
+exile_old_ruler_2_tt: "[SCOPE.sCharacter('old_ruler_scope').GetPrimaryRoleTitle] [SCOPE.sCharacter('old_ruler_scope').GetFullName] will flee into [concept_exile]"
+FRC:0 "The First Republic"
+FRC_ADJ:0 "French"
+modifier_training_france: "Revolutionary Calls" 
+french_pretenders.6.b: "Banish thee traitors!"
+french_tooltip1: "Thanks to our military industry"
+french_tooltip2: "Thanks to our farmers for supplying the armies"
+french_tooltip3: "Thanks to our brave soldiers sacrificing their lifes !"
+french_pretenders.8.d11: "This will #bold greatly#! advance the legitimist progress"
+french_pretenders.8.d2: "This will #bold greatly#! advance the orleanist progress"
+french_pretenders.8.d3: "This will #bold greatly#! advance the bonapartist progress"
+ig_hibouistes: "Hibouistes"
+ig_hibouistes_desc: "A group of Revolutionaries inspired by the old days and decided to bring back the Memories of the #l #b #italic First French Republic #!#!"
+
+french_pretenders.8.t: "The Last Bastion of Radicalism gone"
+french_pretenders.8.d: "Our win was very unexpected by other Great Powers"
+french_pretenders.8.f: "We can now attribute this victory to one of our factions"
+
+revoked_amendment: "Revoked Amendment"

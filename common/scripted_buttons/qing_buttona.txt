@@ -1,0 +1,293 @@
+first_phase = {
+	name = "first_phase"
+	desc = "first_phase_desc"
+	
+	cooldown = { years = 999 }
+	
+	visible = {
+		NOR = {
+		}		
+	}
+	
+	possible = {
+		any_scope_building = {
+            is_building_type = building_munition_plant
+            value >= 3
+        }
+            has_technology_researched = railways
+            "relations(c:GBR)" > 15
+            "relations(c:FRA)" > 25
+            NOT = { has_law_or_variant = law_type:law_traditionalism }
+	}
+
+	effect = {
+		
+	}
+
+	ai_chance = {
+        value = 100
+    }
+}
+JKFP_sb_sedo_gov_appointments = {
+    name = JKFP_sb_sedo_gov_appointments
+    desc = JKFP_sb_sedo_gov_appointments_desc
+
+    visible = {
+        always = yes
+    }
+
+    possible = {
+        custom_tooltip = {
+            text = JKFP_tt_sedo_action_cooldown
+            NOT = {
+                has_variable = JKFP_sedo_cooldown
+            }
+        }
+		any_scope_building = {
+            is_building_type = building_munition_plant
+            level >= 3
+        }
+        has_technology_researched = railways
+        "relations(c:GBR)" > 15
+        "relations(c:FRA)" > 25
+        NOT = { has_law_or_variant = law_type:law_traditionalism }
+        custom_tooltip = {
+            text = JKFP_tt_sedo_action_in_effect
+            NOT = {
+                has_variable = qing_centralization_taken
+            }
+        }
+        scope:journal_entry = {
+            OR = {
+                custom_tooltip = {
+                    text = JKFP_tt_sedo_has_bad_gov
+                    has_modifier = qing_mining
+                }
+            }
+        }
+    }
+
+    effect = {
+        change_variable = {
+            name     = JKFP_sedo_political_power
+            subtract = JKFP_SEDO_PP_APPOINTMENTS
+        }
+        if = {
+            limit = {
+                is_country_type = recognized
+            }
+            set_variable = {
+                name = JKFP_sedo_cooldown
+                days = 180
+            }
+            add_modifier = {
+                name = qing_reform_expenses
+                days = 180
+            }
+        }
+        else = {
+            set_variable = {
+                name = JKFP_sedo_cooldown
+                days = 365
+            }
+            add_modifier = {
+                name = qing_reform_expenses
+                days = 365
+            }            
+        }
+        custom_tooltip = {
+            text = JKFP_tt_sedo_appointments_effect
+            set_variable = {
+                name = qing_centralization_taken
+                days = 180
+            }
+        }
+    }
+    
+    ai_chance = {
+        value = 0
+    }
+}
+
+JKFP_sb_sedo_enforce_tax = {
+    name = JKFP_sb_sedo_enforce_tax 
+    desc = JKFP_sb_sedo_enforce_tax_desc
+
+    visible = {
+        always = yes
+    }
+
+    possible = {
+        custom_tooltip = {
+            text = JKFP_tt_sedo_action_cooldown
+            NOT = {
+                has_variable = JKFP_sedo_cooldown
+            }
+        }
+        custom_tooltip = {
+            text = JKFP_tt_sedo_action_in_effect
+            NOT = {
+                has_variable = qing_economy_rebranding_taken
+            }
+        }
+        building_university = {
+            value = 5
+        }
+
+    	NOT = {
+			has_law_or_variant = law_type:law_guild_system
+		}
+		OR = {
+			AND = {
+				has_law_or_variant = law_type:law_closed_borders
+				has_law_or_variant = law_type:law_isolationism
+			}
+			AND = {
+				has_law_or_variant = law_type:law_protectionism
+				has_law_or_variant = law_type:law_migration_controls
+			}
+		}
+        scope:journal_entry = {
+            custom_tooltip = {
+                text = JKFP_tt_sedo_has_clan_gov
+                has_modifier = qing_technology
+            }
+        }
+        bureaucracy >= 0
+		approaching_bureaucracy_shortage = no
+		literacy_rate >= 0.2
+    }
+
+    effect = {
+        change_variable = {
+            name     = JKFP_sedo_political_power
+            subtract = JKFP_SEDO_PP_TAX_ENFORCED
+        }
+        if = {
+            limit = {
+                is_country_type = recognized
+            }
+            set_variable = {
+                name = JKFP_sedo_cooldown
+                days = 180
+            }
+            add_modifier = {
+                name = qing_reform_expenses
+                days = 180
+            }
+        }
+        else = {
+            set_variable = {
+                name = JKFP_sedo_cooldown
+                days = 365
+            }
+            add_modifier = {
+                name = qing_reform_expenses
+                days = 365
+            }            
+        }
+        custom_tooltip = {
+            text = JKFP_tt_sedo_enforce_tax_effect
+            set_variable = {
+                name = qing_economy_rebranding_taken
+                days = 180
+            }
+        }
+    }
+    
+    ai_chance = {
+        value = 0
+    }
+}
+
+JKFP_sb_sedo_anti_corruption = {
+    name = JKFP_sb_sedo_anti_corruption
+    desc = JKFP_sb_sedo_anti_corruption_desc
+
+    visible = {
+        always = yes
+    }
+
+    possible = {
+        custom_tooltip = {
+            text = JKFP_tt_sedo_action_cooldown
+            NOT = {
+                has_variable = JKFP_sedo_cooldown
+            }
+        }
+		gdp_ownership_ratio = {
+			target = ROOT
+			value >= 0.9
+		}
+        AND = {
+				OR = {
+					has_law_or_variant = law_type:law_monarchy
+					has_law_or_variant = law_type:law_theocracy
+				}
+				OR = {
+					has_law_or_variant = law_type:law_elected_bureaucrats
+					has_law_or_variant = law_type:law_dedicated_police
+				}
+				NOT = {
+					any_civil_war = {
+						civil_war_progress > 0.5
+					}
+                }
+                has_technology_researched = intensive_agriculture
+        }
+        custom_tooltip = {
+            text = JKFP_tt_sedo_action_in_effect
+            NOT = {
+                has_variable = qing_politics_remodeling_taken
+            }
+        }
+        scope:journal_entry = {
+                custom_tooltip = {
+                    text = JKFP_tt_sedo_has_tax
+                    has_modifier = qing_agriculture
+                }
+        }
+    }
+
+    effect = {
+        change_variable = {
+            name     = JKFP_sedo_political_power
+            subtract = JKFP_SEDO_PP_ANTI_CORRUPT
+        }
+        if = {
+            limit = {
+                is_country_type = recognized
+            }
+            set_variable = {
+                name = JKFP_sedo_cooldown
+                days = 180
+            }
+            add_modifier = {
+                name = qing_reform_expenses
+                days = 180
+            }
+        }
+        else = {
+            set_variable = {
+                name = JKFP_sedo_cooldown
+                days = 365
+            }
+            add_modifier = {
+                name = qing_reform_expenses
+                days = 365
+            }            
+        }
+        custom_tooltip = {
+            text = JKFP_tt_sedo_anti_corruption_effect
+            set_variable = {
+                name = qing_politics_remodeling_taken
+                days = 180
+            }
+        }
+    }
+    
+    ai_chance = {
+        value = 0
+    }
+}
+

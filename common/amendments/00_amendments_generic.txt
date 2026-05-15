@@ -1,0 +1,173 @@
+﻿amendment_generic_sponsor_polstr_increase = {
+
+	modifier = {
+	}
+
+	sponsor_modifier = {
+		interest_group_pol_str_mult = 0.2
+	}
+
+	possible = {
+		always = yes
+	}
+
+	would_sponsor = {
+		always = yes
+	}
+
+	ai_will_revoke = {
+		always = yes
+	}
+
+	can_repeal = {
+		legitimacy >= legitimacy_to_repeal_amendment
+	}
+
+	on_deactivate = {
+		add_modifier = {
+			name = revoked_amendment
+			days = 365
+		}	
+	}
+}
+
+amendment_generic_sponsor_polstr_approval_increase = {
+
+	modifier = {
+	}
+
+	sponsor_modifier = {
+		interest_group_pol_str_mult = 0.2
+		interest_group_in_government_approval_add = 2
+	}
+
+	possible = {
+		always = yes
+	}
+
+	would_sponsor = {
+		always = yes
+	}
+
+	ai_will_revoke = {
+		always = yes
+	}
+
+	can_repeal = {
+		legitimacy >= legitimacy_to_repeal_amendment
+	}
+
+	on_deactivate = {
+		add_modifier = {
+			name = revoked_amendment
+			days = 730
+		}	
+	}
+}
+
+amendment_generic_sponsor_polstr_increase_negotiation_1 = {
+
+	modifier = {
+	}
+
+	sponsor_modifier = {
+		interest_group_pol_str_mult = 0.2
+		interest_group_in_government_approval_add = 1
+	}
+
+	possible = {
+		always = yes
+	}
+
+	would_sponsor = {
+		always = yes
+	}
+
+	ai_will_revoke = {
+		always = yes
+	}
+
+	can_repeal = {
+		legitimacy >= legitimacy_to_repeal_amendment
+	}
+
+	on_deactivate = {
+		add_modifier = {
+			name = revoked_amendment
+			days = 365
+			is_decaying = yes
+		}	
+	}
+	amendment_activism_multiplier = 0.5
+}
+
+amendment_generic_sponsor_polstr_increase_negotiation_2 = {
+
+	modifier = {
+	}
+
+	sponsor_modifier = {
+		interest_group_pol_str_mult = 0.3
+		interest_group_in_government_approval_add = 2
+	}
+
+	possible = {
+		always = yes
+	}
+
+	would_sponsor = {
+		always = yes
+	}
+
+	ai_will_revoke = {
+		always = yes
+	}
+
+	can_repeal = {
+		legitimacy >= legitimacy_to_repeal_amendment
+	}
+
+	on_deactivate = {
+		add_modifier = {
+			name = revoked_amendment
+			days = 730
+			is_decaying = yes
+		}	
+	}
+	amendment_activism_multiplier = 0.75
+}
+
+amendment_generic_sponsor_polstr_increase_negotiation_3 = {
+
+	modifier = {
+	}
+
+	sponsor_modifier = {
+		interest_group_pol_str_mult = 0.4
+		interest_group_in_government_approval_add = 3
+	}
+
+	possible = {
+		always = yes
+	}
+
+	would_sponsor = {
+		always = yes
+	}
+
+	ai_will_revoke = {
+		always = yes
+	}
+
+	can_repeal = {
+		legitimacy >= legitimacy_to_repeal_amendment
+	}
+	on_deactivate = {
+		add_modifier = {
+			name = revoked_amendment
+			days = 1080
+			is_decaying = yes
+		}	
+	}
+	amendment_activism_multiplier = 1
+}

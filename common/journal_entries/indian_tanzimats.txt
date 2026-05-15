@@ -1,0 +1,173 @@
+je_chinese_insecure_rebellions = {
+	icon = "gfx/interface/icons/notification_icons/revolution.dds"
+
+	group = je_group_historical_content
+
+	is_shown_when_inactive = {
+		exists = c:BIC
+		c:BIC ?= THIS
+	}
+
+	modifiers_while_active = {
+		name = indian_rebellions
+	}
+
+	possible = {
+        always = yes
+	}
+
+	complete = {
+        custom_tooltip = {
+            text = "Has finished the Unstable Raj JE"
+            has_variable = company_rule_enduring
+        }
+		has_technology_researched = central_archives
+	}
+
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}
+je_indian_brain_drain = {
+	icon = "gfx/interface/icons/notification_icons/technology.dds"
+
+	group = je_group_historical_content
+
+	is_shown_when_inactive = {
+		exists = c:BIC
+		c:BIC ?= THIS
+	}
+
+	modifiers_while_active = {
+		name = indian_brain_drain
+	}
+
+	possible = {
+        always = yes
+	}
+
+	complete = {
+		NOT = {
+			has_law_or_variant = law_type:law_guild_system
+		}
+		OR = {
+			OR = {
+				has_law_or_variant = law_type:law_protectionism
+				has_law_or_variant = law_type:law_free_trade
+			}
+			AND = {
+				has_law_or_variant = law_type:law_closed_borders
+				has_law_or_variant = law_type:law_isolationism
+			}
+		}
+	}
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}
+je_inefficient_subsistence = { #typing issue from my part
+	icon = "gfx/interface/icons/map_mode_icons/pollution_impact.dds"
+
+	group = je_group_historical_content
+
+	is_shown_when_inactive = {
+		exists = c:BIC
+		c:BIC ?= THIS
+	}
+
+	modifiers_while_active = {
+		name = indian_manufacturing
+	}
+
+	possible = {
+        always = yes
+	}
+
+	complete = {
+		NOT = {
+			has_law_or_variant = law_type:law_serfdom
+			has_law_or_variant = law_type:law_traditionalism
+		}
+		any_scope_building = {
+            is_building_type = building_munition_plant
+            level >= 3
+        }
+        has_technology_researched = railways
+        "relations(c:GBR)" > 50
+		country_has_building_group_levels = {
+			type = bg_plantations
+			value  >= 400
+		}
+		has_technology_researched = mechanized_workshops
+	}
+
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}
+je_inefficient_connections = {
+	icon = "gfx/interface/icons/map_mode_icons/specific_culture_nationally.dds"
+
+	group = je_group_historical_content
+
+	is_shown_when_inactive = {
+		exists = c:BIC
+		c:BIC ?= THIS
+	}
+
+	modifiers_while_active = {
+		name = princely_states
+	}
+
+	possible = {
+        always = yes
+	}
+
+	complete = {
+		NOT = {
+			has_law_or_variant = law_type:law_serfdom
+			has_law_or_variant = law_type:law_traditionalism
+		}
+        has_technology_researched = pan-nationalism
+        any_political_movement = {
+                OR = {
+                    movement_is_liberal = yes
+                    movement_is_socialist = yes
+                }
+                NOT = { is_insurrectionary = yes }
+            }
+	    }
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}
+je_inefficient_subsistence = {
+	icon = "gfx/interface/icons/map_mode_icons/pollution_impact.dds"
+
+	group = je_group_historical_content
+
+	is_shown_when_inactive = {
+		exists = c:BIC
+		c:BIC ?= THIS
+	}
+
+	modifiers_while_active = {
+		name = princely_states
+	}
+
+	possible = {
+        always = yes
+	}
+
+	complete = {
+		NOT = {
+			has_law_or_variant = law_type:law_serfdom
+			has_law_or_variant = law_type:law_traditionalism
+		}
+		any_scope_building = {
+            is_building_type = building_munition_plant
+            level >= 3
+        }
+        has_technology_researched = railways
+        "relations(c:GBR)" > 50
+		country_has_building_group_levels = {
+			type = bg_plantations
+			value  >= 400
+		}
+		has_technology_researched = mechanized_workshops
+	}
+
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}

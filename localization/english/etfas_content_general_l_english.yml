@@ -1,0 +1,120 @@
+﻿l_english:
+
+indian_rebellions: "Native Indian Resistance"
+indian_brain_drain: "Indian Brain Shortages"
+indian_manufacturing: "Indian Quick-Made Manufactures"
+princely_states: "Princely States Opposition"
+
+je_chinese_insecure_rebellions_reason: "Our land far divided between ethnics and englishmen simply inexistent in our society cannot stand..."
+je_indian_brain_drain_reason: "Due to a flu outbreak in 1821 causing 80% of our english population to flee our country, we still are technologically dependant on Great Britain."
+je_inefficient_connections_reason: "Our connections with locals and princely states have been growing tense very recently, thus we need to find common points between our people."
+je_inefficient_subsistence_reason: "Our industry is almost non-existence, we must build up a base agricultural sector with the proper technologies to support an industrial one."
+
+je_chinese_insecure_rebellions: "Militias Rampage"
+je_indian_brain_drain: "Indian Brain Exodus"
+je_inefficient_connections: "Inefficient Connection With Locals"
+je_inefficient_subsistence: "Modernizing the Manufacturing Industry"
+
+country_disallow_law_public_schools_bool: "Disallows Public Schools"
+
+
+je_chinese_mining:0 "Outdated Mining"
+je_chinese_brain_drain:0 "The Chinese Brain Drain"
+je_inefficient_substitence:0 "Inefficient Rural Work"
+je_warlords_concessions_china:0 "Self-Strengthening Movement"
+je_chinese_army:0 "Chinese Army"
+je_chinese_politics:0 "Chinese Politics"
+qing_strengthening:0 "Self-Strengthening Movement"
+qing_ongoing_modernization:0 "Ongoing Modernization"
+
+je_chinese_politics_reason: "Our politics are corrupt ! The [SCOPE.gsInterestGroup('intelligentsia_ig').GetName] has requested immediate action"
+je_chinese_army_reason: "Our army is even more backward with our loss in the #bold Opium Wars#!"
+
+qing_mining:0 "Slacking Mining Industry"
+qing_technology:0 "Technological Void"
+qing_agriculture:0 "Uncompetitive Agriculture"
+hyungaik_obligation:0 "Hyungaik Obligation"
+qing_reform_expenses:0 "Qing Reforming Expenses"
+qing_army:0 "Divided Army Landscape"
+qing_politics:0 "Corrupted Politics"
+unachievable_school_system:0 "Unachievable Schools System"
+heavenly_war:0 "Heavenly War"
+
+country_disallow_law_public_schools_bool:0 "Disallows Public Schools"
+country_disallow_law_public_schools_bool_desc:0 "Our nation is far too divided to uphold a free and accessible school system"
+qing_fragile_4:0 "Fragile Unity is less than 5"
+
+movement_self_strengthening_name:0 "Self-Strengthening Movement"
+movement_self_strengthening:0 "Self-Strengthening Movement"
+ideology_strengthener_leader:0 "Strengthener"
+ideology_strengthener_leader_desc:0 "This character has decided to copy the western powers and finally help the injured bear to become a roaring one."
+ideology_strengthening_movement:0 "Strengthener"
+
+
+JKFP_tt_sedo_appointments_pp:    "At least [SCOPE.GetRootScope.ScriptValue('JKFP_SEDO_PP_APPOINTMENTS')|0v] #bold Political Power#! is available"
+JKFP_tt_sedo_enforce_tax_pp:     "At least [SCOPE.GetRootScope.ScriptValue('JKFP_SEDO_PP_TAX_ENFORCED')|0v] #bold Political Power#! is available"
+JKFP_tt_sedo_anti_corruption_pp: "At least [SCOPE.GetRootScope.ScriptValue('JKFP_SEDO_PP_ANTI_CORRUPT')|0v] #bold Political Power#! is available"
+JKFP_tt_sedo_discipline_pp:      "At least [SCOPE.GetRootScope.ScriptValue('JKFP_SEDO_PP_DISCIPLINARY')|0v] #bold Political Power#! is available"
+JKFP_tt_sedo_legislation_pp:     "At least [SCOPE.GetRootScope.ScriptValue('JKFP_SEDO_PP_LEGISLATION')|0v] #bold Political Power#! is available"
+JKFP_tt_sedo_autocracy_pp:       "At least [SCOPE.GetRootScope.ScriptValue('JKFP_SEDO_PP_AUTOCRACY')|0v] #bold Political Power#! is available"
+
+JKFP_tt_sedo_clans_softened: "#bold $JKFP_je_sedo_politics_clan_bkdn_h$#! progression is greater than or equal to #v 25%#!"
+JKFP_tt_sedo_clans_weakened: "#bold $JKFP_je_sedo_politics_clan_bkdn_h$#! progression is greater than #v 50%#!"
+
+JKFP_tt_sedo_unenacting_aristocracy: "[SCOPE.GetRootScope.GetCountry.GetName] is currently [Concept('concept_enactment_of_laws', 'enacting')] a [concept_law] to replace [GetLawType('JKFP_law_sedo_politics').GetName]"
+
+JKFP_tt_sedo_effect_header: "Over 180 days:#indent_newline:3 "
+
+JKFP_tt_sedo_appointments_effect:    "Slacking Mining Industry effect will be reduced by #p 15%#!#!"
+
+JKFP_tt_sedo_enforce_tax_effect:     "Technological Void effect will be reduced by #p 15%#!#!"
+
+JKFP_tt_sedo_anti_corruption_effect: "Uncompetitive Agriculture effect will be reduced by #p 15%#!#!"
+
+JKFP_tt_sedo_has_bad_gov:  "Progress on #bold Mining Modernizing#! is less than #v 100%#!"
+JKFP_tt_sedo_has_clan_gov: "Progress on #bold Technological Modernizing#! is less than #v 100%#!"
+JKFP_tt_sedo_has_tax:      "Progress on #bold Agricultural Modernizing#! is less than #v 100%#!"
+
+JKFP_tt_sedo_action_cooldown:  "A Self-Strengthening Movement action has not been taken in the past year"
+JKFP_tt_sedo_action_in_effect: "This action is not currently in effect"
+
+JKFP_tt_sedo_royalist_conv:   "Every [GetIdeology('JKFP_ideology_korea_royalist').GetName] [concept_character] will change [concept_ideology] to [GetIdeology('ideology_royalist').GetName]"
+
+qing_strengthening_reason:0 "#y Hyungaik Obligation#! effect will be reduced #p Entirely#! depending on other's progression, cooldown will also be #g Halved#! if #y Qing#! is [concept_recognized_power]"
+qing_strengthening_goal:0 "Reach 100% in each objectives"
+
+JKFP_sb_sedo_gov_appointments:      "Hire European Experts"
+JKFP_sb_sedo_gov_appointments_desc: "Our newly formed middle-class needs representation. We must root out and replace the traditional people with more capable heads."
+
+JKFP_sb_sedo_enforce_tax:      "Translate Western Books"
+JKFP_sb_sedo_enforce_tax_desc: "There is far too much traditionalism plaguing the entire government. We must eliminate any and all waste in our administration to ensure government resources are channeled into the intellectual minds."
+
+JKFP_sb_sedo_anti_corruption:      "Mechanize Production"
+JKFP_sb_sedo_anti_corruption_desc: "The lackeys have enjoyed running rampant for a little too long. We will use these newly machines with no resistance, for people opposing, let's say... are all long overdue for a #italic gentle reminder#! of who's really in charge."
+
+state_building_university_max_level_add:0 "Max University Building Level "
+state_building_university_max_level_add_desc:0 "The max level of Universities in a state"
+russian_bureaucracy:0 "Russian Bureaucracy System"
+
+
+exile_old_ruler_2_tt: "[SCOPE.sCharacter('old_ruler_scope').GetPrimaryRoleTitle] [SCOPE.sCharacter('old_ruler_scope').GetFullName] will flee into [concept_exile]"
+FRC:0 "The First Republic"
+FRC_ADJ:0 "French"
+modifier_training_france: "Revolutionary Calls" 
+french_pretenders.6.b: "Banish thee traitors!"
+french_tooltip1: "Thanks to our military industry"
+french_tooltip2: "Thanks to our farmers for supplying the armies"
+french_tooltip3: "Thanks to our brave soldiers sacrificing their lifes !"
+french_pretenders.8.d11: "This will #bold greatly#! advance the Orleanist progress"
+french_pretenders.8.d2: "This will #bold greatly#! advance the Legitimist progress"
+french_pretenders.8.d3: "This will #bold greatly#! advance the Bonapartist progress"
+ig_hibouistes: "Hibouistes"
+ig_hibouistes_desc: "A group of Revolutionaries inspired by the old days and decided to bring back the Memories of the #l #b #italic First French Republic #!#!"
+
+french_pretenders.8.t: "The Last Bastion of Radicalism Gone"
+french_pretenders.8.d: "Our win was very unexpected by other Great Powers, by winning we have improved the eastern regards of France while keeping our army as glorious as we can ever think"
+french_pretenders.8.f: "We can now attribute this victory to one of our factions"
+
+je_hibouistes_revolution: "The Hibouiste Revolution"
+
+revoked_amendment:0 "Revoked Amendment"
